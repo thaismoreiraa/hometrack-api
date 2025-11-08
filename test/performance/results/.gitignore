@@ -1,0 +1,5 @@
+# k6 Performance test results
+# These files are generated during test runs
+*.json
+*.html
+*.xml

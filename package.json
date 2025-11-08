@@ -1,0 +1,55 @@
+{
+  "name": "hometrack-api",
+  "version": "1.0.0",
+  "description": "API REST para gerenciamento de rotinas domésticas",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "dev:debug": "nodemon --inspect src/server.js",
+    "test": "npm run test:unit && npm run test:integration",
+    "test:unit": "mocha test/unit/**/*.test.js --timeout 5000 --exit",
+    "test:integration": "mocha test/integration/**/*.test.js --timeout 5000 --exit --require test/setup.js",
+    "test:unit:watch": "mocha test/unit/**/*.test.js --timeout 5000 --watch",
+    "test:integration:watch": "mocha test/integration/**/*.test.js --timeout 5000 --watch --require test/setup.js",
+    "test:coverage": "mocha test/**/*.test.js --timeout 5000 --reporter mochawesome --reporter-options reportDir=reports,reportFilename=report,quiet=true",
+    "test:open": "npm run test:coverage && open reports/report.html",
+    "perf:smoke": "k6 run test/performance/smoke-test.js",
+    "perf:load": "k6 run test/performance/load-test.js",
+    "perf:stress": "k6 run test/performance/stress-test.js",
+    "perf:spike": "k6 run test/performance/spike-test.js",
+    "perf:soak": "k6 run test/performance/soak-test.js",
+    "perf:breakpoint": "k6 run test/performance/breakpoint-test.js",
+    "perf:api": "k6 run test/performance/api-endpoints-test.js",
+    "perf:quick": "npm run perf:smoke && npm run perf:api",
+    "perf:all": "npm run perf:smoke && npm run perf:load && npm run perf:stress && npm run perf:spike"
+  },
+  "keywords": [
+    "hometrack",
+    "tarefas",
+    "domésticas",
+    "api",
+    "rest"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.0"
+  },
+  "devDependencies": {
+    "axios": "^1.13.2",
+    "chai": "^4.5.0",
+    "cypress": "^15.5.0",
+    "mocha": "^10.8.2",
+    "mochawesome": "^7.1.4",
+    "nodemon": "^3.0.1",
+    "sinon": "^17.0.1",
+    "supertest": "^6.3.4"
+  }
+}
